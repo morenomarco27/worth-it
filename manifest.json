@@ -1,0 +1,11 @@
+{
+  "name": "Worth It",
+  "short_name": "Worth It",
+  "description": "Create a pause between an impulse and an action, then track where your choices can take you.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b10",
+  "theme_color": "#0a0d12",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

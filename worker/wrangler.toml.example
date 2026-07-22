@@ -1,0 +1,7 @@
+name = "worth-it-market-data"
+main = "worker.js"
+compatibility_date = "2026-07-20"
+
+# Then run:
+# npx wrangler secret put MARKET_API_KEY
+# npx wrangler deploy

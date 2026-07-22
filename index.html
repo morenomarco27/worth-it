@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="description" content="Worth It creates a pause between an impulse and an action, then tracks where your choices can take you.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Worth It</title>
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <button id="brandBtn" class="brand" type="button"><span class="brand-mark">?</span><span>Worth It.</span></button>
+      <div class="top-actions"><button id="modeBtn" class="chip" type="button">Simple</button><button id="dashboardBtn" class="icon-btn" type="button" aria-label="Dashboard">◎</button></div>
+    </header>
+
+    <section id="setupView" class="view hidden">
+      <p class="eyebrow">WELCOME TO WORTH IT</p><h1>Create a pause. Then choose intentionally.</h1>
+      <p class="subcopy">Pick a starting mode. You can switch at any time.</p>
+      <div class="mode-cards">
+        <button class="mode-card active" data-mode="simple"><strong>Simple</strong><span>Enter, compare, decide. Fast enough for the moment of impulse.</span></button>
+        <button class="mode-card" data-mode="advanced"><strong>Advanced</strong><span>Goals, allocations, live prices, DRIP projections and deeper charts.</span></button>
+      </div>
+      <label class="field"><span>Your name</span><input id="nameInput" maxlength="32" placeholder="Marco"></label>
+      <button id="finishSetupBtn" class="primary-btn" type="button">Start making intentional choices <span>→</span></button>
+    </section>
+
+    <section id="homeView" class="view">
+      <div class="hero"><p class="eyebrow">ONE QUESTION</p><h1>Is it worth it?</h1><p class="subcopy">See the price today, the alternative tomorrow, and where a skipped purchase could go.</p></div>
+      <div class="glass input-card">
+        <label class="field"><span>What are you thinking about?</span><input id="itemInput" maxlength="80" placeholder="Headphones, takeout, new TV..."></label>
+        <label class="field"><span>Price</span><div class="currency"><span>$</span><input id="priceInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="80"></div></label>
+        <div id="advancedInputs" class="advanced-only hidden">
+          <label class="field"><span>Category</span><select id="categoryInput"><option>Shopping</option><option>Food</option><option>Entertainment</option><option>Travel</option><option>Gambling</option><option>Other</option></select></label>
+          <label class="field"><span>What triggered the urge?</span><input id="triggerInput" maxlength="80" placeholder="Bored, stressed, sale, late night..."></label>
+        </div>
+        <label class="field"><span>Projected annual return</span><div class="range-row"><input id="returnInput" type="range" min="0" max="15" step="0.5" value="8"><output id="returnOutput">8%</output></div></label>
+        <button id="calculateBtn" class="primary-btn pulse" type="button">Show the trade-off <span>→</span></button>
+      </div>
+      <div id="quickSnapshot" class="quick-snapshot glass"></div>
+    </section>
+
+    <section id="decisionView" class="view hidden">
+      <button id="editBtn" class="back-link" type="button">← Change it</button>
+      <div class="decision-heading"><p id="decisionEyebrow" class="eyebrow">THE TRADE-OFF</p><h1 id="decisionTitle">That $80 has two paths.</h1></div>
+      <div class="compare-grid">
+        <article class="glass compare-card"><span>Spend today</span><strong id="todayValue">$0</strong><small id="todayLabel">Leaves your pocket now</small></article>
+        <article class="glass compare-card positive"><span>Potential in 10 years</span><strong id="futureValue">$0</strong><small id="futureGain">$0 potential growth</small></article>
+      </div>
+      <div class="timeline glass"><div class="timeline-head"><div><p class="eyebrow">FUTURE PATH</p><h2>What the money could become</h2></div><button id="yearsBtn" class="chip" type="button">10 years</button></div><div id="projectionBars" class="projection-bars"></div></div>
+      <div class="swipe-wrap">
+        <p class="swipe-help">Swipe left to Skip It. Swipe right to Buy It Anyway. Tap to flip.</p>
+        <article id="decisionCard" class="decision-card" tabindex="0">
+          <div class="stamp skip-stamp">SKIP IT</div><div class="stamp buy-stamp">BUY IT</div>
+          <div class="decision-inner">
+            <div class="decision-face front"><p class="eyebrow">YOUR MOVE</p><div id="cardAmount" class="card-amount">$0</div><h2>Worth it?</h2><p>Pause for one breath, then choose.</p><div class="swipe-labels"><span>← SKIP</span><span>BUY →</span></div></div>
+            <div class="decision-face back"><p class="eyebrow">THE OPPORTUNITY COST</p><div class="summary-row"><span>Price now</span><strong id="backPrice">$0</strong></div><div class="summary-row"><span>10-year alternative</span><strong id="backFuture">$0</strong></div><div class="summary-row"><span>Growth difference</span><strong id="backGain">$0</strong></div><p>Tap again or swipe your decision.</p></div>
+          </div>
+        </article>
+        <div class="decision-actions"><button id="skipBtn" class="skip-btn" type="button">← Skip It<span>Protect the opportunity</span></button><button id="buyBtn" class="buy-btn" type="button">Buy It Anyway →<span>Track it honestly</span></button></div>
+      </div>
+    </section>
+
+    <section id="allocationView" class="view hidden">
+      <p class="eyebrow">YOU CREATED AN OPPORTUNITY</p><h1>Where should this win go?</h1><p id="allocationCopy" class="subcopy"></p>
+      <div class="glass allocation-panel">
+        <div id="goalChoices" class="goal-choices"></div>
+        <div id="splitArea" class="advanced-only hidden"><div class="section-title"><h2>Split allocation</h2><span id="remainingAmount">$0 remaining</span></div><div id="splitRows"></div></div>
+        <label class="check-row"><input id="confirmedMoveInput" type="checkbox"><span><strong>I actually moved the money</strong><small>Separates “protected” from “confirmed saved or invested.”</small></span></label>
+        <div class="button-stack"><button id="saveAllocationBtn" class="primary-btn" type="button">Save allocation <span>→</span></button><button id="leaveUnassignedBtn" class="text-btn" type="button">Leave in Unassigned Wins</button></div>
+      </div>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="result-card glass"><div id="resultIcon" class="result-icon">✓</div><p id="resultEyebrow" class="eyebrow"></p><h1 id="resultTitle"></h1><p id="resultCopy" class="subcopy"></p><div id="resultStats" class="result-stats"></div><button id="anotherBtn" class="primary-btn" type="button">Check another decision <span>→</span></button><button id="resultDashboardBtn" class="text-btn" type="button">View dashboard</button></div>
+    </section>
+
+    <section id="dashboardView" class="view hidden">
+      <button id="dashBackBtn" class="back-link" type="button">← Back</button>
+      <div class="dashboard-head"><div><p class="eyebrow">YOUR OPPORTUNITY TIMELINE</p><h1>Your choices are adding up.</h1></div><button id="addGoalBtn" class="secondary-btn" type="button">+ Goal</button></div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="glass chart-card">
+        <div class="chart-toolbar"><div class="segmented" id="chartMetric"><button class="active" data-metric="cash">Cash</button><button data-metric="future">Future value</button></div><select id="chartGoalFilter"><option value="all">All goals</option></select></div>
+        <div class="legend"><span class="legend-skip">Skipped / protected</span><span class="legend-buy">Bought / passed up</span><span class="legend-confirm">Confirmed moved</span></div>
+        <div class="chart-wrap"><canvas id="impactChart" width="900" height="420"></canvas><div id="chartTooltip" class="chart-tooltip hidden"></div></div>
+        <div class="chart-ranges" id="chartRange"><button data-range="7">7D</button><button data-range="30" class="active">30D</button><button data-range="365">1Y</button><button data-range="all">All</button></div>
+      </div>
+      <div class="dashboard-grid"><div class="glass panel"><div class="section-title"><h2>Goals</h2><span id="unassignedBadge"></span></div><div id="goalsList"></div></div><div class="glass panel"><div class="section-title"><h2>Recent decisions</h2><button id="exportBtn" class="text-btn" type="button">Export</button></div><div id="historyList"></div></div></div>
+    </section>
+
+    <dialog id="goalDialog" class="goal-dialog">
+      <form method="dialog" id="goalForm"><div class="dialog-head"><div><p class="eyebrow">NEW DESTINATION</p><h2>Add a goal</h2></div><button value="cancel" class="icon-btn">×</button></div>
+        <label class="field"><span>Name</span><input id="goalName" required maxlength="50" placeholder="Japan Trip"></label>
+        <label class="field"><span>Type</span><select id="goalType"><option value="savings">Savings goal</option><option value="stock">Stock or ETF</option><option value="project">Project or purchase</option></select></label>
+        <label class="field"><span>Target amount</span><div class="currency"><span>$</span><input id="goalTarget" type="number" min="0" step="0.01" placeholder="6000"></div></label>
+        <div id="tickerField" class="field hidden"><span>Ticker</span><input id="goalTicker" maxlength="10" placeholder="SCHD"></div>
+        <label class="field"><span>Current balance or contributions</span><div class="currency"><span>$</span><input id="goalBalance" type="number" min="0" step="0.01" value="0"></div></label>
+        <label class="field"><span>Expected yield % (optional)</span><input id="goalYield" type="number" min="0" max="30" step="0.01" placeholder="3.5"></label>
+        <label class="field"><span>Planning link (optional)</span><input id="goalLink" type="url" placeholder="https://..."></label>
+        <button id="saveGoalBtn" class="primary-btn" value="default" type="submit">Add goal</button>
+      </form>
+    </dialog>
+  </main>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
